@@ -1,0 +1,80 @@
+<header class="site-header" id="siteHeader">
+  <nav class="site-nav container-px">
+    <a href="/" class="brand" aria-label="PH EVENTZ home">
+      <span class="brand-icon" aria-hidden="true"><i>PH</i></span>
+      <span class="brand-text">PH <span class="brand-coral">EVENTZ</span></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li class="has-dropdown" data-menu="events">
+        <button type="button" class="nav-btn">Events</button>
+        <ul class="dropdown">
+          <li><a href="/events">All Events</a></li>
+          <li><a href="/event-centers">Event Centers</a></li>
+          <li><a href="/event-planners">Event Planners</a></li>
+          <li><a href="/vendors">Vendor Marketplace</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown" data-menu="discover">
+        <button type="button" class="nav-btn">Discover</button>
+        <ul class="dropdown">
+          <li><a href="/events?category=Nightlife%20%26%20Parties">Nightlife</a></li>
+          <li><a href="/events?category=Arts%20%26%20Culture">Church &amp; Crusades</a></li>
+          <li><a href="/events?category=Comedy%20%26%20Entertainment">Comedy &amp; Theatre</a></li>
+          <li><a href="/events?category=Business%20%26%20Networking">Tech &amp; Business</a></li>
+          <li><a href="/discover-cribs">Cribs &amp; Rent <small
+                style="color:var(--gold);font-weight:700">NEW!</small></a></li>
+        </ul>
+      </li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/profile">Profile</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" data-action="toggle-dark" aria-label="Toggle dark mode">
+        <span class="dark-icon">🌙</span>
+      </button>
+      <a href="/events" class="icon-btn" aria-label="Search events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+      </a>
+      <a href="/saved" class="icon-btn" aria-label="Saved events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.500 2c0 6-8.500 11-8.500 11Z" />
+        </svg>
+      </a>
+      <a href="/login" class="icon-btn" aria-label="Sign in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2" />
+        </svg>
+      </a>
+      <a href="/planner-register" class="btn btn-coral btn-sm">Submit Event</a>
+    </div>
+
+    <button type="button" class="mobile-toggle" data-action="toggle-mobile-nav" aria-label="Menu">☰</button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/">Home</a>
+    <a href="/events">All Events</a>
+    <a href="/event-centers">Event Centers</a>
+    <a href="/event-planners">Event Planners</a>
+    <a href="/vendors">Vendors</a>
+    <a href="/saved">Saved Events</a>
+    <a href="/discover-cribs">Cribs &amp; Rent <small style="color:var(--gold)">NEW!</small></a>
+    <a href="/about">About</a>
+    <a href="/profile">Profile</a>
+    <a href="/contact">Contact</a>
+    <a href="/login">Sign in</a>
+    <a href="/register">Create account</a>
+    <a href="/planner-register" class="btn btn-coral full">Submit Event</a>
+  </div>
+</header>

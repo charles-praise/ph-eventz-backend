@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Check Your Email — PH EVENTZ{% endblock %}
+
+{% block content %}
+<section class="auth-wrap" style="padding-top: 8rem; padding-bottom: 8rem;">
+    <div class="auth-card" style="text-align: center; padding: 3rem 2rem 2.5rem;">
+
+        <!-- Mail icon -->
+        <div class="verify-sent-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2.5" opacity="0.35" />
+                <circle cx="32" cy="32" r="22" fill="currentColor" opacity="0.12" />
+                <rect x="18" y="22" width="28" height="20" rx="2" stroke="currentColor" stroke-width="2.5" />
+                <path d="M18 22 L32 34 L46 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </div>
+
+        <span class="eyebrow" style="display: block; margin-bottom: 0.75rem;">Account created</span>
+        <h1 class="auth-title" style="margin: 0 0 0.75rem;">Check your email</h1>
+        <p class="auth-sub" style="margin-bottom: 2rem;">
+            We've sent a verification link to
+            {% if email %}<strong style="color: var(--text);">{{ email }}</strong>{% else %}your email address{% endif
+            %}.
+            Please click the link to activate your account.
+        </p>
+
+        {% if success %}<p class="form-success" role="status" style="text-align: left;">{{ success }}</p>{% endif %}
+        {% if error %}<p class="form-error" role="alert" style="text-align: left;">{{ error }}</p>{% endif %}
+
+        <!-- Resend form -->
+        <div
+            style="background: var(--bg); padding: 1.25rem; border-radius: var(--radius); margin-bottom: 1.5rem; border: 1px solid var(--border);">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 1rem;">
+                Didn't receive the email? Check your spam folder or try again.
+            </p>
+            <form method="POST" action="/resend-verification">
+                <input type="hidden" name="email" value="{{ email or '' }}">
+                <button type="submit" class="btn btn-outline full">Resend verification email</button>
+            </form>
+        </div>
+
+        <a href="/login" class="btn btn-coral full" style="margin-bottom: 1.25rem;">Go to Sign In</a>
+
+        <p class="auth-switch" style="margin: 0;">
+            Wrong email address?
+            <a href="/register" class="btn-link">Start over</a>
+        </p>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sign In — PH EVENTZ{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-sub">Sign in to manage your tickets, saved events and preferences.</p>
+        <div class="auth-card">
+
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+        {% if message %}<p class="form-success" role="status">{{ message }}</p>{% endif %}
+
+        <form method="POST" action="/login">
+          <label class="form-label">Email
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="form-label">Password
+            <input type="password" name="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+          </label>
+          <div class="auth-row"><a href="/forgot-password" class="btn-link">Forgot password?</a></div>
+          <button type="submit" class="btn btn-coral full">Sign In</button>
+        </form>
+
+        <p class="auth-switch">New to PH Eventz? <a href="/register" class="btn-link">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

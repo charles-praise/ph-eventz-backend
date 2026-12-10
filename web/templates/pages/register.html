@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Create Account — PH EVENTZ{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-sub">Save events and keep your tickets in one place.</p>
+        <div class="auth-card">
+
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+
+        <form method="POST" action="/register">
+          <label class="form-label">Name
+            <input type="text" name="display_name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Your name">
+          </label>
+          <label class="form-label">Email
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="form-label">Password
+            <input type="password" name="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+          </label>
+          <fieldset class="role-set">
+            <legend>Account type</legend>
+            <div class="role-grid">
+            <label class="role-option">
+              <input type="radio" name="role" value="visitor" checked>
+              <span><strong>Visitor</strong><small>Browse and buy tickets</small></span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="planner">
+              <span><strong>Planner</strong><small>List and sell events</small></span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="event_center">
+              <span><strong>Venue Owner</strong><small>List a venue</small></span>
+            </label>
+            </div>
+          </fieldset>
+          <p class="form-note">Planner and venue accounts require admin approval before they go live.</p>
+          <button type="submit" class="btn btn-coral full">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="/login" class="btn-link">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

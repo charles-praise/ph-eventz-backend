@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "partials/event-card.html" import event_card %}
+{% block title %}All Events — PH EVENTZ{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container-px">
+        <span class="eyebrow">Every event in PH</span>
+        <h1 class="page-title">All Events</h1>
+        <p class="page-sub">Browse every upcoming event across Port Harcourt.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container-px">
+        <div class="filters">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="eventSearch" placeholder="Search events, venues…">
+            </div>
+            <label class="toggle-pill"><input type="checkbox" id="freeOnly"> Free Entry Only</label>
+        </div>
+        <div class="pill-row" id="categoryPills">
+            <button class="pill active" data-category="All">All Categories</button>
+            {% for label in ['Music & Concerts','Nightlife & Parties','Comedy & Entertainment','Business &
+            Networking','Arts & Culture','Food & Lifestyle','Education & Workshops','Sports & Fitness'] %}
+            <button class="pill" data-category="{{ label }}">{{ label }}</button>
+            {% endfor %}
+        </div>
+        <p class="result-count" id="resultCount">{{ all_events|length }} events found</p>
+        <div class="event-grid" id="eventGrid">
+            {% for event in all_events %}{{ event_card(event) }}{% endfor %}
+        </div>
+        <div class="empty-state" id="emptyState" hidden>
+            <p>No events match your filters.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Coming Soon — PH EVENTZ{% endblock %}
+
+{% block content %}
+<section class="auth-wrap" style="padding-top: 8rem; padding-bottom: 8rem;">
+    <div class="auth-card" style="text-align: center; padding: 4rem 2rem;">
+
+        <!-- Construction Icon -->
+        <div class="verify-sent-icon"
+            style="background: rgba(20, 32, 107, 0.1); color: var(--sapphire); margin-bottom: 1.5rem;">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M32 8V14 M32 50V56 M8 32H14 M50 32H56" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" />
+                <circle cx="32" cy="32" r="14" stroke="currentColor" stroke-width="3" />
+                <path d="M32 22V32L38 38" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </div>
+
+        <span class="eyebrow" style="display: block; margin-bottom: 0.75rem; color: var(--gold);">Under
+            Construction</span>
+        <h1 class="auth-title" style="margin: 0 0 1rem;">Coming Soon</h1>
+        <p class="auth-sub" style="margin-bottom: 2.5rem; max-width: 400px; margin-inline: auto;">
+            We're working hard behind the scenes to bring this feature to life.
+            Check back soon or explore what's happening in Port Harcourt today.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 300px; margin: 0 auto;">
+            <a href="/" class="btn btn-coral full">Back to Home</a>
+            <a href="/events" class="btn btn-outline full">Browse Events</a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

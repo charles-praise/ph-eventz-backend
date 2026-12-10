@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} — PH EVENTZ{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 5rem;">
+    <div class="container-px">
+
+        <a href="/events" class="btn btn-link"
+            style="margin-bottom: 1.5rem; display: inline-block; color: var(--gold);">← Back to events</a>
+
+        <div class="detail-grid">
+            <!-- Left Column -->
+            <div class="detail-main">
+
+                <!-- Hero Image -->
+                <div class="detail-hero"
+                    style="margin: 0; border-radius: var(--radius-lg); border: 1px solid var(--gold); overflow: hidden; height: 24rem;">
+                    <img src="{{ event.image }}" alt="{{ event.title }}" class="detail-hero-img"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+
+                <!-- About -->
+                <div class="info-card" style="margin-top: 1.5rem;">
+                    <h2>About this event</h2>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        {% if event.description %}
+                        {{ event.description }}
+                        {% else %}
+                        Join us for {{ event.title }} at {{ event.venue }}. This is a featured event in Port Harcourt
+                        you won't want to miss.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <!-- Location -->
+                <div class="info-card">
+                    <h2>Location</h2>
+                    <iframe class="map-frame"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=6.9498,4.7156,7.1498,4.9156&layer=mapnik&marker=4.8156,7.0498"
+                        title="Map of {{ event.venue }}"></iframe>
+                    <p style="margin-top: 0.75rem; font-weight: 600; color: var(--text);">📍 {{ event.venue }}</p>
+                </div>
+
+            </div>
+
+            <!-- Right Column (Sticky Action Card) -->
+            <aside class="detail-aside">
+                <div class="sticky-card">
+                    <span class="detail-badge" style="align-self: flex-start;">{{ event.short_category }}</span>
+
+                    <h1
+                        style="font-family: var(--font-display); font-size: 2rem; margin: 0.5rem 0 1rem; color: var(--text);">
+                        {{ event.title }}</h1>
+
+                    <div class="fact-grid" style="grid-template-columns: 1fr; margin-bottom: 1.5rem;">
+                        <div class="fact-card">
+                            <span>📅</span>
+                            <div><small>Date</small><strong>{{ event.date }}</strong></div>
+                        </div>
+                        <div class="fact-card">
+                            <span>🕒</span>
+                            <div><small>Time</small><strong>{{ event.time }}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="event-card-foot"
+                        style="justify-content: space-between; margin-bottom: 1.5rem; padding-top: 0; border-top: none;">
+                        <span class="price-badge large {% if event.price_free %}price-free{% endif %}"
+                            style="font-size: 1.5rem;">{{ event.price }}</span>
+
+                        <button type="button" class="save-btn" data-save-event="{{ event.id }}" aria-label="Save event"
+                            aria-pressed="false">
+                            <span class="save-icon">♡</span> Save
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-coral full" data-buy-ticket="{{ event.id }}"
+                        style="margin-bottom: 0.75rem;">
+                        🎟 Buy Ticket
+                    </button>
+
+                    <button type="button" class="btn btn-outline full" data-share-event>
+                        ↗ Share Event
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

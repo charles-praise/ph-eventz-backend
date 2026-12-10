@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}My Profile — PH EVENTZ{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 5rem; padding-bottom: 5rem; min-height: 80vh;">
+  <div class="container-px" style="max-width: 900px;">
+
+    <div class="profile-layout">
+
+      <!-- LEFT COLUMN: User Info Card -->
+      <aside class="profile-sidebar">
+        <div class="auth-card" style="text-align: center; padding: 2.5rem 1.5rem; border: 1px solid var(--gold);">
+
+          <!-- Avatar -->
+          <div class="profile-avatar-large">
+            {{ user.display_name[0]|upper if user and user.display_name else 'U' }}
+          </div>
+
+          <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin: 1rem 0 0.25rem; color: var(--text);">
+            {{ user.display_name or user.email.split('@')[0] }}
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            {{ user.email }}
+          </p>
+
+          <div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem;">
+            <span class="detail-badge" style="margin: 0; text-transform: capitalize; font-size: 0.75rem;">{{
+              user.role.value }}</span>
+            <span class="detail-badge"
+              style="margin: 0; background: var(--tree-green); color: white; font-size: 0.75rem;">{{
+              user.account_status.value }}</span>
+          </div>
+
+          <!-- Sign Out -->
+          <form method="POST" action="/logout">
+            <button type="submit" class="btn btn-outline full" style="border-color: var(--coral); color: var(--coral);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="display:inline; margin-right: 6px; vertical-align: text-bottom;">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              Sign Out
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Actions & Links -->
+      <main class="profile-main">
+
+        <div class="auth-card" style="padding: 2rem;">
+          <h3
+            style="font-family: var(--font-display); font-size: 1.25rem; margin-top: 0; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+            Your Dashboard
+          </h3>
+
+          <div class="profile-links-grid">
+
+            <a href="/saved" class="profile-action-card">
+              <div class="icon-circle bg-coral">♥</div>
+              <div>
+                <strong>Saved Events</strong>
+                <span>View your wishlist</span>
+              </div>
+            </a>
+
+            {% if user.is_planner or user.is_admin %}
+            <a href="/creator-dashboard" class="profile-action-card">
+              <div class="icon-circle bg-evergreen">📊</div>
+              <div>
+                <strong>Creator Dashboard</strong>
+                <span>Manage events & sales</span>
+              </div>
+            </a>
+            {% endif %}
+
+            {% if user.is_admin %}
+            <a href="/admin" class="profile-action-card">
+              <div class="icon-circle bg-gold" style="color: var(--abyss);">🛡</div>
+              <div>
+                <strong>Admin Console</strong>
+                <span>Moderate platform</span>
+              </div>
+            </a>
+            {% endif %}
+
+            <a href="/contact" class="profile-action-card">
+              <div class="icon-circle bg-sapphire" style="background: var(--sapphire); color: white;">💬</div>
+              <div>
+                <strong>Support</strong>
+                <span>Get help or contact us</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        {% if not user.email_verified %}
+        <div class="auth-card"
+          style="margin-top: 1.5rem; border: 1px solid var(--gold); background: rgba(217, 181, 105, 0.05);">
+          <div style="display: flex; align-items: flex-start; gap: 1rem;">
+            <span style="font-size: 1.5rem;">⚠️</span>
+            <div>
+              <strong style="display: block; color: var(--text); margin-bottom: 0.25rem;">Email not verified</strong>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+                Please verify your email address to access all features.
+              </p>
+              <a href="/resend-verification" class="btn btn-coral btn-sm" style="display: inline-block;">Resend Link</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+      </main>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

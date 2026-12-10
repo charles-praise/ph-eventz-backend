@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Contact — PH EVENTZ{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container-px">
+        <span class="eyebrow">Get in touch</span>
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-sub">Questions about an event, a listing, or a partnership? We're here to help.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container-px contact-grid">
+
+        <aside class="contact-info">
+            <a href="mailto:Pheventz001@gmail.com" class="contact-card">
+                <span>✉</span>
+                <div><small>Email</small><strong style="word-break:break-all">Pheventz001@gmail.com</strong></div>
+            </a>
+            <a href="tel:+2348102510233" class="contact-card">
+                <span>📞</span>
+                <div><small>Phone</small><strong>0810 251 0233</strong></div>
+            </a>
+            <a href="tel:+2349135678832" class="contact-card">
+                <span>📱</span>
+                <div><small>Alt phone</small><strong>0913 567 8832</strong></div>
+            </a>
+            <div class="contact-card">
+                <span>📍</span>
+                <div><small>Location</small><strong>Port Harcourt, Rivers State, Nigeria</strong></div>
+            </div>
+            <div class="contact-card">
+                <span>🕒</span>
+                <div><small>Office hours</small><strong>Mon — Sat, 8 AM — 8 PM</strong></div>
+            </div>
+        </aside>
+
+        <div class="contact-form-wrap">
+            <h2 style="margin:0 0 .4rem">Send us a message</h2>
+            <p style="margin:0 0 1.5rem;color:var(--text-muted);font-size:.9rem">
+                Fill in the form and we'll get back to you as soon as possible.
+            </p>
+
+            <form id="contactForm" action="https://formsubmit.co/ajax/Pheventz001@gmail.com" method="POST">
+
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="New message from PH Eventz contact form">
+
+                <div class="form-grid">
+                    <label class="form-label">Your name
+                        <input type="text" name="name" required minlength="2" placeholder="Your name">
+                    </label>
+                    <label class="form-label">Email
+                        <input type="email" name="email" required placeholder="you@example.com">
+                    </label>
+                </div>
+
+                <label class="form-label">Subject
+                    <input type="text" name="subject" required placeholder="What is this about?">
+                </label>
+
+                <label class="form-label">Message
+                    <textarea name="message" rows="5" required placeholder="Tell us how we can help…"></textarea>
+                </label>
+
+                <button type="submit" class="btn btn-coral full" id="contactSubmit">
+                    <span id="contactBtnText">Send message</span>
+                </button>
+
+                <p class="form-success" id="contactSuccess" hidden>
+                    ✅ Your message has been sent. We'll be in touch shortly.
+                </p>
+                <p class="form-error" id="contactError" hidden>
+                    ⚠️ We could not send your message. Please email us directly at
+                    <strong>Pheventz001@gmail.com</strong>.
+                </p>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

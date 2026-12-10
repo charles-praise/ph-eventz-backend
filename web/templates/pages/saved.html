@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "partials/event-card.html" import event_card %}
+{% block title %}Saved Events — PH EVENTZ{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div class="container-px">
+        <span class="eyebrow">Wishlist</span>
+        <h1 class="page-title">Saved Events</h1>
+        <p class="page-sub">Your shortlist of events to come back to.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container-px">
+        <div class="event-grid" id="savedGrid">
+            {% for event in all_events %}
+            <div data-saved-item="{{ event.id }}" hidden>{{ event_card(event) }}</div>
+            {% endfor %}
+        </div>
+        <div class="empty-state" id="savedEmpty">
+            <p>You haven't saved any events yet.</p>
+            <a href="/events" class="btn btn-coral">Browse Events</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Email Verified — PH EVENTZ{% endblock %}
+
+{% block content %}
+<section class="auth-wrap" style="padding-top: 8rem; padding-bottom: 8rem;">
+    <div class="auth-card" style="text-align: center; padding: 3rem 2rem 2.5rem;">
+
+        <!-- Success icon -->
+        <div class="verify-success-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2.5" opacity="0.35" />
+                <circle cx="32" cy="32" r="22" fill="currentColor" opacity="0.12" />
+                <path d="M20 32 L28 40 L44 24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </div>
+
+        <span class="eyebrow" style="display: block; margin-bottom: 0.75rem;">Account activated</span>
+        <h1 class="auth-title" style="margin: 0 0 0.75rem;">Email verified!</h1>
+        <p class="auth-sub" style="margin-bottom: 2rem;">
+            {{ message or 'Your email address has been confirmed. You can now sign in to your PH EVENTZ account.' }}
+        </p>
+
+        <a href="/login" class="btn btn-coral full" style="margin-bottom: 1.25rem;">Sign in to continue</a>
+
+        <p class="auth-switch" style="margin: 0;">
+            <span style="color: var(--text-muted);">Redirecting to sign in in</span>
+            <strong id="verifyCountdown" style="color: var(--gold);">5</strong>
+            <span style="color: var(--text-muted);">seconds…</span>
+        </p>
+
+    </div>
+</section>
+
+<script>
+    (function () {
+        var el = document.getElementById('verifyCountdown');
+        if (!el) return;
+        var n = 5;
+        var timer = setInterval(function () {
+            n -= 1;
+            el.textContent = n;
+            if (n <= 0) {
+                clearInterval(timer);
+                window.location.href = '/login?message=' + encodeURIComponent('Email verified! Sign in below.');
+            }
+        }, 1000);
+    })();
+</script>
+{% endblock %}
