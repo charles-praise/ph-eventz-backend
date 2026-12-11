@@ -4,14 +4,22 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
-    DateTime, Enum as SAEnum, ForeignKey, Integer, String, Text, Uuid,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    Uuid,
     func,
+)
+from sqlalchemy import (
+    Enum as SAEnum,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
-from core.db import Base
 from app.events.venues.enums import CenterStatus
+from core.db import Base
 
 
 class EventCenter(Base):

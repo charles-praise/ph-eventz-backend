@@ -1,8 +1,8 @@
 from fastapi import HTTPException
 
 from core.deps import DB, CurrentUser, PlannerUser
-from app.profile.creator import services
-from app.profile.creator.schemas import (
+from app.profile.event_owner import services
+from app.profile.event_owner.schemas import (
     AffiliateIn, AffiliateOut, ArtistIn, CheckInIn, CheckInOut,
     PayoutIn, PayoutOut, SettingsIn, SponsorIn, SponsorOut,
     StreamIn, StreamOut,

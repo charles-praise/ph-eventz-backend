@@ -13,9 +13,9 @@ from core.db import Base
 import app.auth.models
 import app.profile.models        # noqa: F401
 import app.events.models       # noqa: F401
-import app.profile.creator.models  # noqa: F401
+import app.profile.event_owner.models  # noqa: F401
 import app.events.venues.models  # noqa: F401
-import app.profile.vendors.models  # noqa: F401
+import app.profile.venue_owner.models  # noqa: F401
 import app.payment.models      # noqa: F401
 import app.pages.misc.models  # noqa: F401
 # -------------------------------------------------------------

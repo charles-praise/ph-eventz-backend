@@ -14,7 +14,7 @@ from core.db import Base
 
 
 class Vendor(Base):
-    __tablename__ = "vendors"
+    __tablename__ = "venue_owner"
 
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4
@@ -84,7 +84,7 @@ class VendorEnquiry(Base):
         Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
     vendor_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid(as_uuid=True), ForeignKey("vendors.id", ondelete="CASCADE"),
+        Uuid(as_uuid=True), ForeignKey("venue_owner.id", ondelete="CASCADE"),
         nullable=False, index=True,
     )
     event_organiser_name: Mapped[str] = mapped_column(String(120), nullable=False)

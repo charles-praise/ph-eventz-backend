@@ -4,8 +4,8 @@ from typing import Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.profile.vendors.models import Vendor, VendorApplication, VendorEnquiry
-from app.profile.vendors.schemas import ApplicationIn, EnquiryIn, VendorOut
+from app.profile.venue_owner.models import Vendor, VendorApplication, VendorEnquiry
+from app.profile.venue_owner.schemas import ApplicationIn, EnquiryIn, VendorOut
 
 
 def _to_out(v: Vendor) -> VendorOut:

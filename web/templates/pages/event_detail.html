@@ -1,0 +1,48 @@
+<!-- Inside detail-aside .sticky-card -->
+<h1 style="font-family: var(--font-display); font-size: 1.8rem; margin: 0.5rem 0 1rem;">{{ event.title }}</h1>
+
+<div class="fact-grid" style="grid-template-columns: 1fr; margin-bottom: 1rem;">
+    <div class="fact-card"><span>📅</span>
+        <div><small>Date</small><strong>{{ event.date }}</strong></div>
+    </div>
+    <div class="fact-card"><span>🕒</span>
+        <div><small>Time</small><strong>{{ event.time }}</strong></div>
+    </div>
+</div>
+
+<div style="font-size: 1.5rem; font-weight: bold; color: var(--gold); margin-bottom: 1.5rem;">
+    {{ event.price }}
+</div>
+
+<!-- Booking Form -->
+<form method="POST" action="/events/{{ event.id }}/book" style="margin-bottom: 1rem;">
+    <label class="form-label" style="text-align: left;">Quantity
+        <input type="number" name="quantity" value="1" min="1" max="10" style="width: 100%; margin-top: 0.5rem;">
+    </label>
+    <button type="submit" class="btn btn-coral full" {% if not user %}disabled title="Sign in to book" {% endif %}>
+        🎟 Buy Ticket
+    </button>
+    {% if not user %}
+    <p style="font-size: 0.75rem; color: var(--coral); text-align: center; margin-top: 0.5rem;">Please sign in to book.
+    </p>
+    {% endif %}
+</form>
+
+<!-- Share Button (JavaScript) -->
+<button type="button" class="btn btn-outline full" onclick="shareEvent()">
+    ↗ Share Event
+</button>
+
+<script>
+    function shareEvent() {
+        const url = window.location.href;
+        const title = "{{ event.title }}";
+        if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(() => { });
+        } else {
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Event link copied to clipboard!');
+            });
+        }
+    }
+</script>

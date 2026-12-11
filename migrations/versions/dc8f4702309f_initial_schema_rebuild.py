@@ -284,7 +284,7 @@ def upgrade() -> None:
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_vendor_applications_user_id'), 'vendor_applications', ['user_id'], unique=False)
-    op.create_table('vendors',
+    op.create_table('venue_owner',
     sa.Column('id', sa.Uuid(), nullable=False),
     sa.Column('user_id', sa.Uuid(), nullable=False),
     sa.Column('business_name', sa.String(length=140), nullable=False),
@@ -301,8 +301,8 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['user_id'], ['profiles.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
-    op.create_index(op.f('ix_vendors_category'), 'vendors', ['category'], unique=False)
-    op.create_index(op.f('ix_vendors_user_id'), 'vendors', ['user_id'], unique=False)
+    op.create_index(op.f('ix_vendors_category'), 'venue_owner', ['category'], unique=False)
+    op.create_index(op.f('ix_vendors_user_id'), 'venue_owner', ['user_id'], unique=False)
     op.create_table('wallet_accounts',
     sa.Column('id', sa.Uuid(), nullable=False),
     sa.Column('user_id', sa.Uuid(), nullable=False),
@@ -348,7 +348,7 @@ def upgrade() -> None:
     sa.Column('event_description', sa.Text(), server_default='', nullable=False),
     sa.Column('status', sa.String(length=20), server_default='Pending', nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
-    sa.ForeignKeyConstraint(['vendor_id'], ['vendors.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['vendor_id'], ['venue_owner.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_vendor_enquiries_vendor_id'), 'vendor_enquiries', ['vendor_id'], unique=False)
@@ -397,9 +397,9 @@ def downgrade() -> None:
     op.drop_table('wallet_transactions')
     op.drop_index(op.f('ix_wallet_accounts_user_id'), table_name='wallet_accounts')
     op.drop_table('wallet_accounts')
-    op.drop_index(op.f('ix_vendors_user_id'), table_name='vendors')
-    op.drop_index(op.f('ix_vendors_category'), table_name='vendors')
-    op.drop_table('vendors')
+    op.drop_index(op.f('ix_vendors_user_id'), table_name='venue_owner')
+    op.drop_index(op.f('ix_vendors_category'), table_name='venue_owner')
+    op.drop_table('venue_owner')
     op.drop_index(op.f('ix_vendor_applications_user_id'), table_name='vendor_applications')
     op.drop_table('vendor_applications')
     op.drop_index(op.f('ix_user_notifications_user_id'), table_name='user_notifications')

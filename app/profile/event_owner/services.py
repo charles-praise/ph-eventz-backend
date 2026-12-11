@@ -5,12 +5,12 @@ from decimal import Decimal
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.profile.creator.enums import PayoutStatus, SponsorshipStatus
-from app.profile.creator.models import (
+from app.profile.event_owner.enums import PayoutStatus, SponsorshipStatus
+from app.profile.event_owner.models import (
     AffiliateLink, ArtistProfile, CreatorCheckIn, CreatorSettings, Livestream,
     PayoutRequest, SponsorshipRequest,
 )
-from app.profile.creator.schemas import ArtistIn, PayoutIn, SponsorIn, StreamIn
+from app.profile.event_owner.schemas import ArtistIn, PayoutIn, SponsorIn, StreamIn
 from app.events.enums import PaymentStatus
 from app.events.models import CreatorEvent, Transaction
 

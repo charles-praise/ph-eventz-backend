@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 
-from app.profile.creator import views
+from app.profile.event_owner import views
 
-router = APIRouter(prefix="/api/creator", tags=["creator"])
+router = APIRouter(prefix="/api/event_owner", tags=["event_owner"])
 
 # Settings
 router.add_api_route("/settings", views.get_settings, methods=["GET"],

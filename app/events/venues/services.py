@@ -1,13 +1,12 @@
 import uuid
-from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.profile.enums import UserRole
 from app.events.venues.enums import CenterStatus
 from app.events.venues.models import EventCenter
 from app.events.venues.schemas import CenterIn, CenterOut
+from app.profile.enums import UserRole
 
 
 def _to_out(c: EventCenter) -> CenterOut:
@@ -21,7 +20,7 @@ def _to_out(c: EventCenter) -> CenterOut:
 
 
 async def list_approved(
-    db: AsyncSession, area: Optional[str] = None, min_capacity: int = 0,
+    db: AsyncSession, area: str | None = None, min_capacity: int = 0,
 ):
     stmt = (
         select(EventCenter).where(EventCenter.status == CenterStatus.APPROVED)

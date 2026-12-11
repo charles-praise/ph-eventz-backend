@@ -3,8 +3,8 @@ import uuid
 from fastapi import HTTPException
 
 from core.deps import DB, CurrentUser
-from app.profile.vendors import services
-from app.profile.vendors.schemas import ApplicationIn, EnquiryIn
+from app.profile.venue_owner import services
+from app.profile.venue_owner.schemas import ApplicationIn, EnquiryIn
 
 
 async def list_vendors(db: DB, category: str | None = None):

@@ -3,7 +3,12 @@
     data-title="{{ event.title|lower }}" data-venue="{{ event.venue|lower }}">
     <a href="/events/{{ event.id }}" class="event-card-img">
         <img src="{{ event.image }}" alt="{{ event.title }}" loading="lazy">
+
+        {# Only render the badge if short_category exists and is not empty #}
+        {% if event.short_category %}
         <span class="event-card-badge">{{ event.short_category }}</span>
+        {% endif %}
+
     </a>
     <div class="event-card-body">
         <h3 class="event-card-title"><a href="/events/{{ event.id }}">{{ event.title }}</a></h3>

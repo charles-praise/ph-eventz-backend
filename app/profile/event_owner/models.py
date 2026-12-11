@@ -21,7 +21,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.profile.creator.enums import LivestreamStatus, PayoutStatus, SponsorshipStatus
+from app.profile.event_owner.enums import LivestreamStatus, PayoutStatus, SponsorshipStatus
 from core.db import Base
 
 

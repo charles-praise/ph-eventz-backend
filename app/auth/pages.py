@@ -50,9 +50,11 @@ async def login_submit(
             url=f"/login?error={quote(str(exc))}", status_code=303
         )
         
+    if request.state.user:
+        return  RedirectResponse(url="/profile", status_code=303)
 
     if user.account_status == AccountStatus.ACTIVE:
-        response = RedirectResponse(url=f"/profile", status_code=303)
+        response = RedirectResponse(url="/profile", status_code=303)
         response.set_cookie(
             "access_token",
             token,
@@ -102,6 +104,9 @@ async def register_submit(
         parsed_role = UserRole(role)
     except ValueError:
         parsed_role = UserRole.VISITOR
+        
+    if request.state.user:
+        return RedirectResponse(url="/profile", status_code=303)
 
     payload = RegisterIn(
         email=email, password=password,

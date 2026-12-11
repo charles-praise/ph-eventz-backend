@@ -1,3 +1,5 @@
+{% set current_user = request.state.user %}
+
 <header class="site-header" id="siteHeader">
   <nav class="site-nav container-px">
     <a href="/" class="brand" aria-label="PH EVENTZ home">
@@ -28,14 +30,16 @@
         </ul>
       </li>
       <li><a href="/about">About</a></li>
-      <li><a href="/profile">Profile</a></li>
       <li><a href="/contact">Contact</a></li>
     </ul>
 
     <div class="nav-actions">
+      <!-- Theme toggle (always visible) -->
       <button type="button" class="icon-btn" data-action="toggle-dark" aria-label="Toggle dark mode">
         <span class="dark-icon">🌙</span>
       </button>
+
+      <!-- Search -->
       <a href="/events" class="icon-btn" aria-label="Search events">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           aria-hidden="true">
@@ -43,20 +47,55 @@
           <path d="m20 20-4-4" />
         </svg>
       </a>
+
+      <!-- Saved -->
       <a href="/saved" class="icon-btn" aria-label="Saved events">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
           aria-hidden="true">
           <path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.500 2c0 6-8.500 11-8.500 11Z" />
         </svg>
       </a>
-      <a href="/login" class="icon-btn" aria-label="Sign in">
+
+      {# ─── AUTH-AWARE ICONS ──────────────────────────────── #}
+      {% if current_user %}
+      <!-- Signed in: profile + sign out -->
+      <a href="/profile" class="icon-btn" aria-label="My profile"
+        title="{{ current_user.display_name or current_user.email }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2" />
         </svg>
       </a>
-      <a href="/planner-register" class="btn btn-coral btn-sm">Submit Event</a>
+      <form method="POST" action="/logout" style="display:inline;">
+        <button type="submit" class="icon-btn" aria-label="Sign out" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </form>
+      {% else %}
+      <!-- Signed out: sign in -->
+      <a href="/login" class="icon-btn" aria-label="Sign in" title="Sign in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2" />
+        </svg>
+      </a>
+      {% endif %}
+
+      {% if current_user.role.value == 'planner' %}
+      <a href="/events/create" class="btn btn-coral btn-sm" style="margin-right: 0.5rem;">+ Create</a>
+      <a href="/scanner" class="icon-btn" title="Scan Tickets">📷</a>
+      {% else %}
+      <a href="/events" class="btn btn-coral btn-sm">View Event</a>
+      {% endif %}
+
+
     </div>
 
     <button type="button" class="mobile-toggle" data-action="toggle-mobile-nav" aria-label="Menu">☰</button>
@@ -71,10 +110,19 @@
     <a href="/saved">Saved Events</a>
     <a href="/discover-cribs">Cribs &amp; Rent <small style="color:var(--gold)">NEW!</small></a>
     <a href="/about">About</a>
-    <a href="/profile">Profile</a>
     <a href="/contact">Contact</a>
+
+    {# ─── AUTH-AWARE MOBILE LINKS ───────────────────────── #}
+    {% if current_user %}
+    <a href="/profile">My Profile</a>
+    <form method="POST" action="/logout" style="margin-top: 0.75rem;">
+      <button type="submit" class="btn btn-outline full">Sign Out</button>
+    </form>
+    {% else %}
     <a href="/login">Sign in</a>
     <a href="/register">Create account</a>
+    {% endif %}
+
     <a href="/planner-register" class="btn btn-coral full">Submit Event</a>
   </div>
 </header>

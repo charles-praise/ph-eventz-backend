@@ -5,9 +5,8 @@ itself) with a 15-minute expiry and single-use semantics.
 """
 from __future__ import annotations
 
-from typing import Optional
 import uuid
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import DateTime, ForeignKey, String, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
@@ -49,8 +48,8 @@ class PasswordResetToken(Base):
             self.used_at is None
             and self.expires_at > datetime.now(UTC)
         )
-        
-        
+
+
 class EmailVerificationToken(Base):
     __tablename__ = "email_verification_tokens"
 
@@ -68,7 +67,7 @@ class EmailVerificationToken(Base):
     expires_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )
-    used_at: Mapped[Optional[datetime]] = mapped_column(
+    used_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(
@@ -79,5 +78,5 @@ class EmailVerificationToken(Base):
     def is_valid(self) -> bool:
         return (
             self.used_at is None
-            and self.expires_at > datetime.now(timezone.utc)
+            and self.expires_at > datetime.now(UTC)
         )

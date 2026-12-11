@@ -2,16 +2,17 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, DateTime, Enum as SAEnum, String, Uuid, func
+from sqlalchemy import Boolean, DateTime, String, Uuid, func
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from core.db import Base
 from app.profile.enums import AccountStatus, UserRole
+from core.db import Base
 
 if TYPE_CHECKING:
-    from creator.models import ArtistProfile, CreatorSettings
+    from event_owner.models import ArtistProfile, CreatorSettings
 
 
 class Profile(Base):
@@ -51,19 +52,19 @@ class Profile(Base):
         onupdate=func.now(), nullable=False,
     )
 
-    creator_settings: Mapped[Optional["CreatorSettings"]] = relationship(
+    creator_settings: Mapped[CreatorSettings | None] = relationship(
         back_populates="user", cascade="all, delete-orphan",
         uselist=False, lazy="selectin",
     )
-    artist_profile: Mapped[Optional["ArtistProfile"]] = relationship(
+    artist_profile: Mapped[ArtistProfile | None] = relationship(
         back_populates="user", cascade="all, delete-orphan",
         uselist=False, lazy="selectin",
     )
-    
+
     email_verified: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default="false", nullable=False
     )
-    email_verified_at: Mapped[Optional[datetime]] = mapped_column(
+    email_verified_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
 

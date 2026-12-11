@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Ticket Scanner — PH EVENTZ{% endblock %}
+{% block head %}
+<!-- Load the scanner library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 6rem; text-align: center;">
+    <div class="container-px" style="max-width: 500px;">
+        <h1 class="section-title" style="margin-bottom: 1rem;">Scan Ticket</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Point your camera at the attendee's QR code.</p>
+
+        <div id="reader" style="width: 100%; border-radius: 12px; overflow: hidden; border: 2px solid var(--gold);">
+        </div>
+
+        <div id="result"
+            style="margin-top: 1.5rem; padding: 1rem; border-radius: 8px; font-weight: bold; display: none;"></div>
+    </div>
+</section>
+
+<script>
+    const resultDiv = document.getElementById('result');
+
+    function onScanSuccess(decodedText, decodedResult) {
+        // Stop scanning after a success
+        html5QrcodeScanner.clear();
+
+        // Send to backend
+        fetch('/api/verify-ticket', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ booking_reference: decodedText })
+        })
+            .then(res => res.json())
+            .then(data => {
+                resultDiv.style.display = 'block';
+                if (data.success) {
+                    resultDiv.style.background = '#e6f5ee';
+                    resultDiv.style.color = '#0a5c40';
+                    resultDiv.innerHTML = `✅ ${data.message}<br><small>${data.buyer}</small>`;
+                } else {
+                    resultDiv.style.background = '#fbeaea';
+                    resultDiv.style.color = '#8f1414';
+                    resultDiv.innerHTML = `❌ ${data.message}`;
+                }
+            });
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+        "reader", { fps: 10, qrbox: { width: 250, height: 250 } }, /* verbose= */ false);
+    html5QrcodeScanner.render(onScanSuccess);
+</script>
+{% endblock %}

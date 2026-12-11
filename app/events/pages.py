@@ -4,16 +4,25 @@ import json
 from datetime import date
 from pathlib import Path
 from typing import Annotated
+import uuid
 
-from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi import APIRouter, Depends, HTTPException, Request, Form, UploadFile, File
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.events.enums import EventStatus
+from app.events.enums import EventStatus, TicketRowStatus
 from app.events.models import CreatorEvent
+from app.payment.models import EventTicket
 from core.db import SessionLocal, get_db
+
+
+import qrcode
+import io
+import base64
+from app.events import services
+from core.deps import CurrentUser
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 templates = Jinja2Templates(directory=BASE_DIR / "web" / "templates")
@@ -213,29 +222,29 @@ async def _load_events() -> list[dict]:
 
 
 # ── Routes ────────────────────────────────────────────────────
-@router.get("/", response_class=HTMLResponse)
-async def home(request: Request):
-    events = await _load_events()
-    featured = [e for e in events if not e.get("is_db")][:6]
-    return templates.TemplateResponse(
-        request=request,
-        name="pages/home.html",
-        context=_ctx(
-            request,
-            "home",
-            all_events=events,
-            featured=featured,
-            christmas_counter=days_until_christmas(),
-            live_events=LIVE_EVENTS,
-            live_ticker=LIVE_TICKER,
-            vibe_buttons=VIBE_BUTTONS,
-            quick_filters=QUICK_FILTERS,
-            holiday_gatherings=HOLIDAY_GATHERINGS,
-            discover_categories=DISCOVER_CATEGORIES,
-            organiser_image=ORGANISER_IMAGE,
-            organiser_benefits=ORGANISER_BENEFITS,
-        ),
-    )
+# @router.get("/", response_class=HTMLResponse)
+# async def home(request: Request):
+#     events = await _load_events()
+#     featured = [e for e in events if not e.get("is_db")][:6]
+#     return templates.TemplateResponse(
+#         request=request,
+#         name="pages/home.html",
+#         context=_ctx(
+#             request,
+#             "home",
+#             all_events=events,
+#             featured=featured,
+#             christmas_counter=days_until_christmas(),
+#             live_events=LIVE_EVENTS,
+#             live_ticker=LIVE_TICKER,
+#             vibe_buttons=VIBE_BUTTONS,
+#             quick_filters=QUICK_FILTERS,
+#             holiday_gatherings=HOLIDAY_GATHERINGS,
+#             discover_categories=DISCOVER_CATEGORIES,
+#             organiser_image=ORGANISER_IMAGE,
+#             organiser_benefits=ORGANISER_BENEFITS,
+#         ),
+#     )
 
 
 @router.get("/events", response_class=HTMLResponse)
@@ -269,3 +278,110 @@ async def saved_page(request: Request):
         name="pages/saved.html",
         context=_ctx(request, "saved", all_events=events),
     )
+    
+
+# ── CREATE EVENT ────────────────────────────────────────────────
+@router.get("/events/create", response_class=HTMLResponse)
+async def create_event_page(request: Request, user: CurrentUser):
+    if not user.is_planner:
+        return RedirectResponse(url="/profile?error=Only+planners+can+create+events", status_code=303)
+    return templates.TemplateResponse(request=request, name="pages/create_event.html", context=_ctx(request, "create"))
+
+@router.post("/events/create")
+async def create_event_submit(
+    request: Request,
+    title: Annotated[str, Form()],
+    venue: Annotated[str, Form()],
+    event_date: Annotated[str, Form()],
+    ticket_price: Annotated[float, Form()],
+    capacity: Annotated[int, Form()],
+    description: Annotated[str, Form()] = "",
+    category: Annotated[str, Form()] = "Other",
+    start_time: Annotated[str, Form()] = "",
+    image: Annotated[UploadFile | None, File()] = None,
+    user: CurrentUser = None,
+    db: Annotated[AsyncSession, Depends(get_db)] = None,
+):
+    form_data = {
+        "title": title,
+        "venue": venue,
+        "event_date": event_date,
+        "start_time": start_time,
+        "ticket_price": ticket_price,
+        "capacity": capacity,
+        "category": category,
+        "description": description,
+    }
+    event = await services.create_event(db, user, form_data, image)
+    return RedirectResponse(
+        url=f"/events/{event.id}?message=Event+created",
+        status_code=303,
+    )
+
+# ── BOOK EVENT ──────────────────────────────────────────────────
+@router.post("/events/{event_id}/book")
+async def book_event_submit(
+    event_id: str,
+    request: Request,
+    quantity: Annotated[int, Form()],
+    user: CurrentUser,
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    try:
+        ticket = await services.book_event(db, user, uuid.UUID(event_id), quantity)
+        return RedirectResponse(url=f"/tickets?highlight={ticket.booking_reference}", status_code=303)
+    except ValueError as e:
+        return RedirectResponse(url=f"/events/{event_id}?error={e}", status_code=303)
+
+# ── MY TICKETS (QR GENERATION) ──────────────────────────────────
+@router.get("/tickets", response_class=HTMLResponse)
+async def my_tickets_page(request: Request, user: CurrentUser, db: Annotated[AsyncSession, Depends(get_db)]):
+    if not user:
+        return RedirectResponse(url="/login", status_code=303)
+        
+    stmt = select(EventTicket).where(EventTicket.user_id == user.id).order_by(EventTicket.created_at.desc())
+    tickets = (await db.execute(stmt)).scalars().all()
+    
+    # Generate Base64 QR codes for the template
+    for t in tickets:
+        img = qrcode.make(t.qr_payload)
+        buffer = io.BytesIO()
+        img.save(buffer, format="PNG")
+        t.qr_base64 = base64.b64encode(buffer.getvalue()).decode()
+        
+    return templates.TemplateResponse(
+        request=request, name="pages/tickets.html", 
+        context=_ctx(request, "tickets", tickets=tickets)
+    )
+
+# ── SCANNER ─────────────────────────────────────────────────────
+@router.get("/scanner", response_class=HTMLResponse)
+async def scanner_page(request: Request, user: CurrentUser):
+    if not user.is_planner:
+        return RedirectResponse(url="/profile", status_code=303)
+    return templates.TemplateResponse(request=request, name="pages/scanner.html", context=_ctx(request, "scanner"))
+
+@router.post("/api/verify-ticket")
+async def verify_ticket(payload: dict, user: CurrentUser, db: Annotated[AsyncSession, Depends(get_db)]):
+    ref = payload.get("booking_reference")
+    if not ref:
+        return {"success": False, "message": "No reference provided"}
+        
+    # Find ticket
+    stmt = select(EventTicket).where(EventTicket.booking_reference == ref)
+    ticket = (await db.execute(stmt)).scalar_one_or_none()
+    
+    if not ticket:
+        return {"success": False, "message": "Invalid Ticket"}
+    if ticket.status == TicketRowStatus.PAST:
+        return {"success": False, "message": "Ticket already used"}
+        
+    # Mark as used
+    ticket.status = TicketRowStatus.PAST
+    await db.commit()
+    
+    return {
+        "success": True, 
+        "message": f"Valid Ticket: {ticket.event_title} (Qty: {ticket.quantity})",
+        "buyer": ticket.booking_email
+    }

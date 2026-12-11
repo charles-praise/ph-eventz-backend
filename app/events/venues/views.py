@@ -1,8 +1,8 @@
 from fastapi import HTTPException
 
-from core.deps import DB, CurrentUser
 from app.events.venues import services
 from app.events.venues.schemas import CenterIn, CenterOut
+from core.deps import DB, CurrentUser
 
 
 async def list_centers(db: DB, area: str | None = None, min_capacity: int = 0):

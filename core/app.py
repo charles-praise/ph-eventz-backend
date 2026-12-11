@@ -15,6 +15,7 @@ from core.deps import BASE_DIR
 from core.lifespan import lifespan
 from core.routers import register_routers
 from core.security import (
+    CurrentUserMiddleware,
     BotFilterMiddleware,
     RateLimiterMiddleware,
     SecurityHeadersMiddleware,
@@ -58,6 +59,7 @@ def create_app() -> FastAPI:
         same_site="lax",
         https_only=settings.HTTPS_ONLY,
     )
+    app.add_middleware(CurrentUserMiddleware)
     app.add_middleware(RateLimiterMiddleware)
     app.add_middleware(GZipMiddleware, minimum_size=500)
     app.add_middleware(BotFilterMiddleware)
@@ -74,8 +76,12 @@ def create_app() -> FastAPI:
     # ── Routers (API first, pages last) ───────────────────────
     register_routers(app)
 
-    # ── Startup / shutdown (optional) ─────────────────────────
-    # from core.lifespan import lifespan
-    # app.router.lifespan_context = lifespan
+    # ── Chrome DevTools Workspace (optional) ─────────────────────────
+    from fastapi import Response
+    @app.get("/.well-known/appspecific/com.chrome.devtools.json", include_in_schema=False)
+    async def chrome_devtools_workspace():
+        # Return an empty JSON response. Chrome will handle this gracefully
+        # and it won't show up as a 404 in your server logs.
+        return Response(content="{}", media_type="application/json")
 
     return app

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Create Event — PH EVENTZ{% endblock %}
+{% block content %}
+<section class="auth-wrap" style="padding-top: 6rem; max-width: 40rem;">
+    <div class="auth-card">
+        <h1 class="auth-title">Create an Event</h1>
+        <form method="POST" action="/events/create" enctype="multipart/form-data">
+            <label class="form-label">Event Title <input type="text" name="title" required></label>
+            <div class="form-grid">
+                <label class="form-label">Date <input type="date" name="event_date" required></label>
+                <label class="form-label">Time <input type="time" name="start_time"></label>
+            </div>
+            <label class="form-label">Venue <input type="text" name="venue" required></label>
+            <div class="form-grid">
+                <label class="form-label">Ticket Price (₦) <input type="number" name="ticket_price" required min="0"
+                        value="0"></label>
+                <label class="form-label">Capacity <input type="number" name="capacity" required min="1"
+                        value="100"></label>
+            </div>
+            <label class="form-label">Description <textarea name="description" rows="4"></textarea></label>
+            <label class="form-label">Banner Image <input type="file" name="image" accept="image/*"></label>
+
+            <button type="submit" class="btn btn-coral full" style="margin-top: 1rem;">Publish Event</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

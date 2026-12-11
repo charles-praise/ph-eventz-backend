@@ -23,6 +23,7 @@ from typing import Any, Callable
 
 import bcrypt
 import jwt
+from uuid import UUID
 from fastapi import Request
 from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -30,6 +31,8 @@ from starlette.types import ASGIApp
 
 from core.config import settings
 from core.exceptions import InvalidTokenError, TokenExpiredError, ValidationFailedError
+from core.db import SessionLocal
+from app.profile.models import Profile
 
 log = logging.getLogger("pheventz.security")
 
@@ -40,7 +43,6 @@ log = logging.getLogger("pheventz.security")
 # ══════════════════════════════════════════════════════════════
 BCRYPT_ROUNDS = 12
 BCRYPT_MAX_BYTES = 72  # bcrypt ignores (4.x) or rejects (5.x) anything longer
-
 
 def hash_password(pw: str) -> str:
     raw = pw.encode("utf-8")
@@ -196,7 +198,7 @@ CSP_DOCS = (
     "img-src 'self' data: https://fastapi.tiangolo.com; "
     "frame-ancestors 'none'"
 )
-NOINDEX_PREFIXES = ("/admin", "/api", "/profile", "/wallet", "/tickets", "/creator-dashboard")
+NOINDEX_PREFIXES = ("/admin", "/api", "/profile", "/wallet", "/tickets", "/event_owner-dashboard")
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -289,9 +291,50 @@ class RateLimiterMiddleware(BaseHTTPMiddleware):
         response.headers["X-RateLimit-Limit"] = str(limit)
         response.headers["X-RateLimit-Remaining"] = str(remaining)
         return response
+    
+    
+"""Request-scoped middleware for loading the signed-in user."""
+
+class CurrentUserMiddleware(BaseHTTPMiddleware):
+    """
+    Loads the current user from the access_token cookie (or Bearer header)
+    and stores them in `request.state.user`. Sets to None if not signed in.
+    """
+
+    async def dispatch(self, request: Request, call_next):
+        # Default: not signed in
+        request.state.user = None
+
+        # Skip static files — no auth needed, save DB queries
+        if request.url.path.startswith("/static"):
+            return await call_next(request)
+
+        # Try cookie first (browser), then Bearer header (API/mobile)
+        token = request.cookies.get("access_token")
+        if not token:
+            auth_header = request.headers.get("authorization", "")
+            if auth_header.lower().startswith("bearer "):
+                token = auth_header[7:]
+
+        if token:
+            try:
+                payload = decode_token(token)
+                user_id = UUID(payload["sub"])
+                async with SessionLocal() as db:
+                    user = await db.get(Profile, user_id)
+                    if user is not None:
+                        request.state.user = user
+            except Exception:
+                # Invalid/expired token → treat as anonymous
+                pass
+
+        return await call_next(request)
+
 
 
 __all__ = [
     "hash_password", "verify_password", "create_token", "decode_token", "client_ip",
-    "BotFilterMiddleware", "SecurityHeadersMiddleware", "RateLimiterMiddleware",
+    "BotFilterMiddleware", "SecurityHeadersMiddleware", "RateLimiterMiddleware", "CurrentUserMiddleware"
 ]
+
+

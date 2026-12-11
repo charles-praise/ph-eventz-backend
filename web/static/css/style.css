@@ -1893,7 +1893,6 @@ html.dark .price-badge {
   min-width: 0;
 }
 
-/* Hero Card (Mobile-first: Flexible height based on content) */
 .featured-hero {
   position: relative;
   display: flex;
@@ -1905,16 +1904,9 @@ html.dark .price-badge {
   color: #fff;
   width: 100%;
   max-width: 100%;
-  min-height: 20rem;
-  /* Gives enough room for text on mobile */
-}
-
-/* Restore proportions on larger screens */
-@media (min-width: 768px) {
-  .featured-hero {
-    aspect-ratio: 16 / 9;
-    min-height: auto;
-  }
+  min-height: 16rem;
+  height: 100%;
+  /* Forces matching heights */
 }
 
 .featured-hero img {
@@ -1925,7 +1917,6 @@ html.dark .price-badge {
   object-fit: cover;
   transition: transform .6s ease;
   z-index: 0;
-  /* Pushes image behind the text */
 }
 
 .featured-hero:hover img {
@@ -1934,9 +1925,7 @@ html.dark .price-badge {
 
 .featured-hero-overlay {
   position: relative;
-  /* Changed from absolute so it dictates height */
   z-index: 1;
-  /* Sits above the image */
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -1944,11 +1933,13 @@ html.dark .price-badge {
   background: linear-gradient(to top, rgba(7, 11, 36, .95) 0%, rgba(7, 11, 36, .60) 45%, rgba(7, 11, 36, 0) 100%);
   word-break: break-word;
   width: 100%;
+  height: 100%;
+  /* Ensures overlay fills the stretched card */
 }
 
 @media (min-width: 800px) {
   .featured-hero-overlay {
-    padding: 2.5rem 2rem;
+    padding: 2rem 1.5rem;
   }
 }
 
@@ -1969,67 +1960,57 @@ html.dark .price-badge {
   margin: 0;
   max-width: 44rem;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 3.2vw, 2.2rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
   font-weight: 800;
   line-height: 1.15;
 }
 
 .featured-hero-overlay p {
-  margin: .65rem 0 1.35rem;
+  margin: .5rem 0 1rem;
   color: rgba(255, 255, 255, .82);
   font-size: .85rem;
   max-width: 40rem;
 }
 
-/* ── GRID LAYOUT (Tablet & Desktop) ─────────────────────────── */
-
-/* Tablet: Hero takes full width, 4 cards sit in a 2x2 grid below */
+/* ── TABLET LAYOUT (2 Columns) ── */
 @media (min-width: 768px) {
   .featured-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .featured-bento>.featured-hero {
+  .featured-hero.hero-large {
     grid-column: 1 / -1;
-    /* Spans the entire top row */
+    aspect-ratio: 21 / 9;
+    /* Keeps the top row wide and cinematic */
+  }
+
+  .featured-hero.hero-medium {
+    grid-column: span 1;
+    aspect-ratio: 4 / 3;
   }
 }
 
-/* Desktop: Hero takes full width, 4 cards sit in a 4x1 row below */
+/* ── DESKTOP LAYOUT (4 Columns) ── */
 @media (min-width: 1024px) {
   .featured-bento {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .featured-hero {
-    grid-column: 1 / -1;
-    aspect-ratio: 21 / 9;
-    /* Wider cinematic ratio on desktop */
-    min-height: 14rem;
-    /* Keeps the desktop height reduced as requested */
+  .featured-hero.hero-large {
+    grid-column: span 2;
+    /* Remove aspect ratio so it stretches with the row */
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+
+  .featured-hero.hero-medium {
+    grid-column: span 1;
+    /* Remove aspect ratio so it stretches with the row */
+    aspect-ratio: auto;
+    min-height: 22rem;
   }
 }
 
-/* ── CATEGORY ICONS ─────────────────────────────────────────── */
-.cat-icon {
-  margin-right: 0.5rem;
-  font-size: 1.1em;
-  vertical-align: middle;
-}
-
-/* ── GLOBAL CARD FIXES ──────────────────────────────────────── */
-.event-card {
-  min-width: 0;
-  overflow: hidden;
-  /* Prevents content from breaking mobile view */
-}
-
-.event-card-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
 
 /* ══════════════════════════════════════════════════════════════
    DISCOVER PH — 5-card section with NEW badge on Cribs & Rent

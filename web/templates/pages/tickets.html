@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My Tickets — PH EVENTZ{% endblock %}
+{% block content %}
+<section class="section" style="padding-top: 6rem;">
+    <div class="container-px" style="max-width: 800px;">
+        <h1 class="section-title" style="margin-bottom: 2rem;">My Tickets</h1>
+
+        {% if not tickets %}
+        <p style="color: var(--text-muted);">You haven't booked any events yet. <a href="/events"
+                style="color: var(--gold);">Explore events</a></p>
+        {% endif %}
+
+        <div style="display: grid; gap: 1.5rem;">
+            {% for ticket in tickets %}
+            <div class="auth-card"
+                style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; border-left: 4px solid var(--gold);">
+                <!-- QR Code -->
+                <img src="data:image/png;base64,{{ ticket.qr_base64 }}" alt="QR Code"
+                    style="width: 120px; height: 120px; border-radius: 8px;">
+
+                <!-- Details -->
+                <div style="flex: 1; min-width: 200px;">
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1.2rem; color: var(--text);">{{ ticket.event_title }}</h3>
+                    <p style="margin: 0.25rem 0; font-size: 0.9rem; color: var(--text-muted);">📅 {{ ticket.event_date
+                        }} · {{ ticket.event_time }}</p>
+                    <p style="margin: 0.25rem 0; font-size: 0.9rem; color: var(--text-muted);">📍 {{ ticket.venue }}</p>
+                    <p style="margin: 0.5rem 0; font-family: monospace; font-weight: bold; color: var(--gold);">Ref: {{
+                        ticket.booking_reference }}</p>
+                    <span class="detail-badge"
+                        style="font-size: 0.7rem; background: {% if ticket.status.value == 'Upcoming' %}var(--tree-green){% else %}var(--text-muted){% endif %};">
+                        {{ ticket.status.value }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

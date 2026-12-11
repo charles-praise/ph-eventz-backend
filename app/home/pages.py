@@ -106,7 +106,8 @@ async def home(request: Request):
             "page": "home",
             "all_events": events,
             "featured": featured,
-            "christmas_counter": days_until_christmas(),  # ◀ add
+            "christmas_greetings":" 🥂 Merry Christmas From Port Harcourt",
+            "christmas_counter": days_until_christmas(),
             "live_events": LIVE_EVENTS,  # ◀ add
             "live_ticker": LIVE_TICKER,  # ◀ add
             "vibe_buttons": VIBE_BUTTONS,  # ◀ add
