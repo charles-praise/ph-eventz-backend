@@ -6,13 +6,23 @@ from decimal import Decimal
 from typing import Optional
 
 from sqlalchemy import (
-    Boolean, DateTime, Enum as SAEnum, ForeignKey, Numeric, String, Text,
-    UniqueConstraint, Uuid, func,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+    Uuid,
+    func,
+)
+from sqlalchemy import (
+    Enum as SAEnum,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from core.db import Base
 from app.profile.creator.enums import LivestreamStatus, PayoutStatus, SponsorshipStatus
+from core.db import Base
 
 
 class CreatorSettings(Base):
