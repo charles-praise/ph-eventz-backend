@@ -88,7 +88,7 @@
       </a>
       {% endif %}
 
-      {% if current_user.role.value == 'planner' %}
+      {% if current_user != None and current_user.role.value == 'planner' %}
       <a href="/events/create" class="btn btn-coral btn-sm" style="margin-right: 0.5rem;">+ Create</a>
       <a href="/scanner" class="icon-btn" title="Scan Tickets">📷</a>
       {% else %}
